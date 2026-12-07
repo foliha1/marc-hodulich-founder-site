@@ -25,6 +25,7 @@ export type Database = {
           updated_at: string | null
           width: number | null
         }
+        ComputedFields: never
         Insert: {
           caption?: string | null
           display_order: number
@@ -56,6 +57,7 @@ export type Database = {
           title: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           button_text: string
           description: string
@@ -84,6 +86,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           contextual_label?: string
           description?: string
@@ -115,6 +118,7 @@ export type Database = {
           title: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           background_image_height?: number | null
           background_image_url: string
@@ -148,6 +152,7 @@ export type Database = {
           updated_at: string | null
           width: number | null
         }
+        ComputedFields: never
         Insert: {
           description: string
           display_order: number
@@ -181,6 +186,7 @@ export type Database = {
           video_link_url: string
           video_url: string
         }
+        ComputedFields: never
         Insert: {
           description: string
           id?: string
@@ -213,6 +219,7 @@ export type Database = {
           title: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           description?: string | null
           display_order: number
@@ -239,6 +246,7 @@ export type Database = {
           email: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           email: string
@@ -264,6 +272,7 @@ export type Database = {
           updated_at: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_order?: number
@@ -299,6 +308,7 @@ export type Database = {
           title: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: string
           image_url?: string | null
@@ -325,6 +335,7 @@ export type Database = {
           updated_at: string | null
           url: string
         }
+        ComputedFields: never
         Insert: {
           display_order: number
           id?: string
@@ -353,6 +364,7 @@ export type Database = {
           updated_at: string | null
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           alt_text: string
           display_order: number
@@ -384,6 +396,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
