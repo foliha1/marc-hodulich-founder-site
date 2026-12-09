@@ -4,7 +4,7 @@ import { fadeInProps } from "@/utils/imageOptimization";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { useGhostPost } from "@/hooks/useGhostPosts";
 import { isDuplicativeExcerpt } from "@/utils/excerpt";
-import { displayDateOverride } from "@/utils/letterDates";
+import { isDateHidden } from "@/utils/letterDates";
 
 const formatDate = (iso: string | null): string => {
   if (!iso) return "";
@@ -23,7 +23,7 @@ const EditorialPost = () => {
   const { slug } = useParams<{ slug: string }>();
   const { data: post, isLoading, error } = useGhostPost(slug);
   useDocumentTitle(post?.title, post?.meta_description || post?.excerpt);
-  const date = displayDateOverride(post?.slug) ?? formatDate(post?.published_at ?? null);
+  const date = isDateHidden(post?.slug) ? "" : formatDate(post?.published_at ?? null);
 
   return (
     <section className="theme-night w-full text-brand-ink min-h-screen flex flex-col">

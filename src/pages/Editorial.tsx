@@ -6,7 +6,7 @@ import { fadeInProps, getOptimizedImageUrl, fallbackToOriginal } from "@/utils/i
 import { usePressFeatures } from "@/hooks/usePressFeatures";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { useGhostPostList, type GhostPostListItem } from "@/hooks/useGhostPosts";
-import { displayDateOverride } from "@/utils/letterDates";
+import { isDateHidden } from "@/utils/letterDates";
 
 const formatDate = (iso: string | null): string => {
   if (!iso) return "";
@@ -22,7 +22,7 @@ const formatDate = (iso: string | null): string => {
 };
 
 const PostCard = ({ post, index }: { post: GhostPostListItem; index: number }) => {
-  const date = displayDateOverride(post.slug) ?? formatDate(post.published_at);
+  const date = isDateHidden(post.slug) ? "" : formatDate(post.published_at);
 
   return (
     <Link
@@ -63,7 +63,7 @@ const PostCard = ({ post, index }: { post: GhostPostListItem; index: number }) =
       )}
       <div className="flex items-center justify-between text-brand-muted">
         <span className="caption-text">{post.author?.name ?? ""}</span>
-        <span className="caption-text">{date}</span>
+        {date && <span className="caption-text">{date}</span>}
       </div>
     </div>
     </Link>

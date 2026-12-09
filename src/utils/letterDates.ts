@@ -1,21 +1,14 @@
 /**
- * Temporary display dates for published Ghost letters.
+ * Letters shown without a date.
  *
- * Ghost's own publish date is the source of truth. These overrides exist only
- * until the dates in Ghost are corrected — delete an entry to fall back to
- * the date Ghost reports.
+ * Ghost's own publish date is the source of truth. This list exists only until
+ * the dates in Ghost are corrected — remove an entry to show that letter's
+ * date again.
  */
-const DISPLAY_DATES: Record<string, string> = {
-  "the-founding-letter": "Dec. 9",
-};
+const HIDDEN_DATES = new Set<string>(["the-founding-letter"]);
 
 /**
- * Returns the pinned display date for a letter slug, or null when the
- * date coming from Ghost should be used instead.
+ * True when a letter should be shown with no date at all.
  */
-export const displayDateOverride = (slug?: string | null): string | null => {
-  if (!slug) return null;
-  return Object.prototype.hasOwnProperty.call(DISPLAY_DATES, slug)
-    ? DISPLAY_DATES[slug]
-    : null;
-};
+export const isDateHidden = (slug?: string | null): boolean =>
+  !!slug && HIDDEN_DATES.has(slug);
