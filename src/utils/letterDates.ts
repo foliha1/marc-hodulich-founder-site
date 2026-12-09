@@ -6,7 +6,7 @@
  * the date Ghost reports.
  */
 const DISPLAY_DATES: Record<string, string> = {
-  "the-founding-letter": "Nov. 12",
+  "the-founding-letter": "Dec. 9",
 };
 
 /**
