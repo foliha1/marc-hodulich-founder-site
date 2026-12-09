@@ -4,6 +4,7 @@ import { isDateHidden } from "./letterDates";
 describe("Letter display dates", () => {
   test("founding letter is shown without a date", () => {
     expect(isDateHidden("the-founding-letter")).toBe(true);
+    expect(isDateHidden("the-founding-letter-launch")).toBe(true);
   });
 
   test("other letters keep the date from the CMS", () => {
