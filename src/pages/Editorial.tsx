@@ -77,7 +77,7 @@ interface UpcomingLetter {
 }
 
 const UPCOMING: UpcomingLetter[] = [
-  { title: "The bonus day", date: "Dec. 10" },
+  { title: "Issue 1 - The Bonus Day", date: "Dec. 10" },
 ];
 
 const UpcomingCard = ({ item, index }: { item: UpcomingLetter; index: number }) => (
