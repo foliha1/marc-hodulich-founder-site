@@ -70,29 +70,6 @@ const PostCard = ({ post, index }: { post: GhostPostListItem; index: number }) =
   );
 };
 
-// Upcoming letters shown until they are published in Ghost.
-interface UpcomingLetter {
-  title: string;
-  date: string;
-}
-
-const UPCOMING: UpcomingLetter[] = [
-  { title: "Issue 1 - The Bonus Day", date: "Dec. 10" },
-];
-
-const UpcomingCard = ({ item, index }: { item: UpcomingLetter; index: number }) => (
-  <div
-    className="group reveal night-card overflow-hidden smooth-transition flex flex-col p-6"
-    style={{ animationDelay: `${index * 0.08}s` }}
-  >
-    <h3 className="body-text text-brand-ink group-hover:text-brand-red smooth-transition mb-3">{item.title}</h3>
-    <div className="flex items-center justify-between text-brand-muted mt-auto pt-4">
-      <span className="caption-text">Marc Hodulich</span>
-      <span className="caption-text">{item.date}</span>
-    </div>
-  </div>
-);
-
 const LINKEDIN_URL = "https://www.linkedin.com/in/marchodulich/";
 
 const PressSection = ({ tightTop = false }: { tightTop?: boolean }) => {
@@ -229,9 +206,6 @@ const Editorial = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {posts.map((post, index) => (
                 <PostCard key={post.id} post={post} index={index} />
-              ))}
-              {UPCOMING.slice(0, Math.max(0, 3 - posts.length)).map((item, i) => (
-                <UpcomingCard key={item.title} item={item} index={posts.length + i} />
               ))}
             </div>
           )}
